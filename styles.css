@@ -1,0 +1,871 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f4f4;
+}
+
+.navbar {
+    background-color: #007bff;
+    color: #fff;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.navbar-nav {
+    list-style: none;
+    display: flex;
+}
+
+.navbar-nav li {
+    margin-left: 20px;
+}
+
+.navbar-nav li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+    transition: color 0.3s ease;
+}
+
+.navbar-nav li a:hover {
+    border-bottom: white 3px solid;
+}
+
+.main-container {
+    max-width: 90%;
+    padding: 20px;
+    margin: auto;
+}
+
+.slide {
+  position: relative;
+  width: 100%;
+  height: 300px; /* tu altura del carrusel */
+  overflow: hidden;
+}
+
+
+/* Media query para pantallas más pequeñas (teléfonos y tabletas) */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem;
+    }
+
+    .navbar-brand {
+        margin-bottom: 1rem;
+    }
+
+    .navbar-nav {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .navbar-nav li {
+        margin: 0;
+        width: 100%;
+        text-align: center;
+    }
+
+    .navbar-nav li a {
+        display: block;
+        padding: 1rem 0;
+        border-top: 1px solid #444;
+    }
+
+    .navbar-nav li:first-child a {
+        border-top: none;
+    }
+}
+
+/* -------------------- */
+
+/* Contenedor principal para las dos secciones (carrusel + texto) */
+.content-wrapper {
+    display: flex;
+    /* Habilitamos Flexbox */
+    gap: 30px;
+    /* Ancho máximo para el wrapper */
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    /* Relleno dentro del wrapper */
+    flex-wrap: nowrap;
+    /* Evita que las columnas se envuelvan en pantallas grandes */
+    align-items: center;
+    /* Centra verticalmente las columnas */
+    margin: auto;
+}
+
+/* Sección del Carrusel */
+.carousel-section {
+    flex: 2;
+    /* Ocupa 2 partes del espacio disponible */
+    min-width: 0;
+    /* Permite que el contenido interno (carrusel) se encoja */
+}
+
+/* Sección del Texto y Botón */
+.text-section {
+    flex: 1;
+    /* Ocupa 1 parte del espacio disponible */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    /* Alinea texto a la izquierda */
+    padding-left: 20px;
+    /* Espacio entre carrusel y texto */
+    text-align: left;
+    /* Alinea el texto a la izquierda */
+}
+
+.text-section h2 {
+    font-size: 2.2em;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.text-section p {
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: #555;
+}
+
+/* Botón de acción */
+.action-button {
+    background-color: #007bff;
+    /* Color azul */
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    text-decoration: none;
+    /* Si fuera un <a> */
+    display: inline-block;
+    /* Para que padding y border funcionen bien */
+}
+
+.action-button:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+.action-button a {
+    text-decoration: none;
+    color: white;
+}
+
+
+/* --- Estilos del Carrusel (Mayormente los mismos) --- */
+
+.carousel-container {
+    position: relative;
+    width: 100%;
+    /* Ahora el carrusel ocupa el 100% de su sección */
+    overflow: hidden;
+    border-radius: 10px;
+    /* Un poco menos de radio para el carrusel interno */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    /* Sombra más suave */
+}
+
+.carousel-slide {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.carousel-slide img {
+    width: 100%;
+    flex-shrink: 0;
+    display: block;
+    max-height: 500px;
+    object-fit: contain;
+    /* Elimina espacio extra debajo de las imágenes */
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.7);
+    border: none;
+    cursor: pointer;
+    padding: 10px 15px;
+    border-radius: 50%;
+    font-size: 24px;
+    font-weight: bold;
+    z-index: 10;
+    transition: background-color 0.3s ease;
+}
+
+.carousel-btn:hover {
+    background-color: white;
+}
+
+#prevBtn {
+    left: 15px;
+}
+
+#nextBtn {
+    right: 15px;
+}
+
+/* LISTA ITEMS */
+
+.simple-modern-list {
+    list-style: none;
+    /* Quitamos viñetas */
+    margin: 0;
+    padding: 0;
+    max-width: 320px;
+    font-family: system-ui, sans-serif;
+}
+
+.simple-modern-list li {
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+    background: #f9fafb;
+    /* Fondo claro */
+    border-radius: 8px;
+    border-left: 4px solid #3b82f6;
+    /* Azul moderno */
+    color: #1f2937;
+    /* Texto gris oscuro */
+    font-size: 1rem;
+    transition: background 0.2s ease;
+    font-size: 18px;
+}
+
+.simple-modern-list li:hover {
+    background: #eff6ff;
+    /* Hover suave */
+}
+
+.title-paraquien {
+    margin-bottom: 25px;
+}
+
+.seccion-paraquien {
+    min-width: fit-content;
+}
+
+.tamanio-texto {
+    font-size: 20px;
+}
+
+/* PARA QUIEN */
+/* Contenedor principal de la sección */
+.target-audience {
+    text-align: center;
+    padding: 60px 20px;
+    /* max-width: 1000px; */
+    margin: 40px auto;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.target-audience h2 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.section-subtitle {
+    font-size: 1.1em;
+    color: #7f8c8d;
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+}
+
+/* Contenedor de los círculos y texto */
+.targets-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    /* Permite que los elementos pasen a la siguiente línea en pantallas pequeñas */
+    gap: 40px;
+}
+
+/* Cada item individual (círculo + texto) */
+.target-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 500px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* Efecto al pasar el mouse por encima */
+.target-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* El círculo */
+.circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(52, 152, 219, 0.4);
+}
+
+.estudiante {
+    background-image: url(imgs/student.jpg);
+    background-size: 180px;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.ingeniero {
+    background-image: url(imgs/engineer.jpg);
+    background-size: 124px;
+}
+
+.target-item h3 {
+    font-size: 1.5em;
+    margin: 0 0 10px 0;
+    color: #2c3e50;
+}
+
+.target-item p {
+    font-size: 1em;
+    line-height: 1.6;
+    color: #555;
+}
+
+
+
+/* SECCION QUE SE PUEDE LOGRAR CON PLANTILLA */
+/* =============================================== */
+/* ESTILOS FEATURES (OPCIÓN 1)         */
+/* =============================================== */
+
+.features-section {
+    background-color: #f9f9f9;
+    /* Un fondo ligeramente diferente para separar secciones */
+    padding: 80px 20px;
+}
+
+.features-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* El contenedor de las tarjetas */
+.features-grid {
+    display: grid;
+    /* ¡Magia responsiva! Crea columnas que se adaptan solas */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    /* Espacio entre las tarjetas */
+    margin-top: 50px;
+    text-align: left;
+}
+
+.feature-card {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    border: 1px solid #eee;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.feature-icon {
+    width: 60px;
+    height: 60px;
+    background-color: #eaf2f8;
+    /* Color de fondo del ícono */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.feature-icon svg {
+    width: 28px;
+    height: 28px;
+    stroke: #3498db;
+    /* Color del ícono */
+}
+
+.feature-card h3 {
+    font-size: 1.4em;
+    color: #0078D4;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    font-size: 1em;
+    line-height: 1.6;
+    color: #555;
+}
+
+
+/* =============================================== */
+/* ESTILOS DEMO EN VIDEO                 */
+/* =============================================== */
+
+.demo-section {
+    background-color: #ffffff;
+    /* O el color que prefieras */
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.demo-container {
+    max-width: 900px;
+    /* Ancho máximo para que el video no sea gigante */
+    margin: 0 auto;
+}
+
+/* El truco para el video responsivo está aquí */
+.video-wrapper {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    padding-top: 56.25%;
+    /* ¡La magia! Proporción 16:9 (9 / 16 = 0.5625) */
+    margin-top: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    /* Quita cualquier borde feo del iframe */
+}
+
+/* Reutilizamos el estilo del subtítulo de las secciones anteriores */
+.section-subtitle {
+    font-size: 1.1em;
+    color: #7f8c8d;
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+}
+
+
+/*
+================================================================
+ CSS PARA LA SECCIÓN DE PRECIOS - Versión Modular y Segura
+================================================================
+ Estos estilos solo se aplican dentro de .pricing-section
+*/
+
+/* --- Contenedor principal de la sección --- */
+.pricing-section {
+    /* -- Variables de color locales para esta sección -- */
+    --primary-color: #007bff;
+    --background-color: #f8f9fa;
+    /* Color de fondo solo para esta sección */
+    --card-background: #ffffff;
+    --text-color: #333;
+    --price-color: #28a745;
+    --border-color: #dddddd;
+
+    /* -- Estilos del contenedor -- */
+    font-family: 'Arial', sans-serif;
+    /* Define una fuente solo para esta sección */
+    background-color: var(--background-color);
+    color: var(--text-color);
+    padding: 60px 20px;
+    /* Espaciado interior para dar aire */
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* --- Título de la sección --- */
+.pricing-section h2 {
+    margin-top: 0;
+    margin-bottom: 40px;
+    font-size: 2.2em;
+    color: var(--text-color);
+}
+
+/* --- Estilos de la tarjeta de precio --- */
+.pricing-section .pricing-card {
+    background-color: var(--card-background);
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    /* Centramos la tarjeta si es la única, y ajustamos su ancho */
+    max-width: 400px;
+    width: 100%;
+    margin: 0 auto;
+    /* ¡Importante! Esto centra la tarjeta horizontalmente */
+    text-align: left;
+    /* Alineamos el texto de la tarjeta a la izquierda */
+}
+
+.pricing-section .pricing-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Elementos dentro de la tarjeta --- */
+.pricing-section .product-name {
+    font-size: 1.8em;
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: center;
+    /* El nombre del producto sí lo centramos */
+}
+
+.pricing-section .price-container {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    margin-bottom: 25px;
+    color: var(--price-color);
+}
+
+.pricing-section .currency-symbol {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.pricing-section .price-amount {
+    font-size: 3.5em;
+    font-weight: 700;
+    margin: 0 5px;
+}
+
+.pricing-section .currency-code {
+    font-size: 1.2em;
+    color: #6c757d;
+}
+
+.pricing-section .features-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 30px 0;
+}
+
+.pricing-section .features-list li {
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+.pricing-section .cta-button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    width: 100%;
+    font-size: 1.2em;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.pricing-section .cta-button a {
+    text-decoration: none;
+    color: white;
+}
+
+.pricing-section .cta-button:hover {
+    background-color: #0056b3;
+}
+
+
+/* --- Diseño Responsive para pantallas más grandes --- */
+@media (min-width: 768px) {
+    .pricing-section h2 {
+        font-size: 2.8em;
+    }
+
+    .pricing-section .pricing-card {
+        padding: 40px;
+    }
+}
+
+
+/*
+================================================================
+ CSS PARA LA SECCIÓN DE BENEFICIOS
+================================================================
+*/
+
+/* --- Contenedor principal de la sección --- */
+.benefits-section {
+    background-color: #ffffff;
+    /* Un fondo blanco para contrastar con la otra sección */
+    padding: 60px 20px;
+    text-align: center;
+}
+
+/* Contenedor interno para centrar y limitar el ancho */
+.benefits-section .container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.benefits-section h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 2.2em;
+    color: #333;
+}
+
+.benefits-section .benefits-intro {
+    color: #666;
+    font-size: 1.1em;
+    max-width: 700px;
+    margin: 0 auto 50px auto;
+    /* Centra el párrafo */
+}
+
+/* --- La Cuadrícula de Beneficios (La Magia del Responsive) --- */
+.benefits-section .benefits-grid {
+    display: grid;
+    /* Crea columnas automáticas: cada una de mínimo 250px.
+       Se ajustarán solas al espacio disponible. */
+    grid-template-columns: repeat(auto-fit, minmax(253px, 1fr));
+    gap: 30px;
+    /* Espacio entre los elementos de la cuadrícula */
+}
+
+/* --- Estilo para cada item de beneficio --- */
+.benefits-section .benefit-item {
+    background-color: #f8f9fa;
+    /* Un gris muy claro */
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #e9ecef;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.benefits-section .benefit-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+.benefits-section .benefit-icon {
+    color: #007bff;
+    /* Color primario para el icono */
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 20px auto;
+    /* Centra el icono */
+}
+
+/* El SVG dentro del div heredará el tamaño y color */
+.benefits-section .benefit-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.benefits-section .benefit-title {
+    font-size: 1.4em;
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.benefits-section .benefit-item p {
+    color: #555;
+    font-size: 1em;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+
+/* --- Pequeño ajuste responsive para el título en pantallas grandes --- */
+@media (min-width: 768px) {
+    .benefits-section h2 {
+        font-size: 2.8em;
+    }
+}
+
+
+/*
+================================================================
+ FRASES MOTIVADORAS ENTRE SECCIONES
+================================================================
+*/
+
+.quote-banner {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    color: #ffffff;
+    padding: 35px 25px;
+    margin: 40px auto;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+.quote-banner-alt {
+    background: linear-gradient(135deg, #2c3e50 0%, #0078D4 100%);
+    box-shadow: 0 6px 20px rgba(44, 62, 80, 0.25);
+}
+
+.quote-banner blockquote {
+    margin: 0;
+    padding: 0 30px;
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+}
+
+.quote-banner blockquote::before,
+.quote-banner blockquote::after {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 3.5em;
+    line-height: 0;
+    color: rgba(255, 255, 255, 0.35);
+    position: absolute;
+    top: 0.4em;
+}
+
+.quote-banner blockquote::before {
+    content: "“";
+    left: -10px;
+}
+
+.quote-banner blockquote::after {
+    content: "”";
+    right: -10px;
+}
+
+.quote-banner blockquote p {
+    font-size: 1.4em;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.5;
+    margin: 0;
+    letter-spacing: 0.3px;
+}
+
+@media (max-width: 768px) {
+    .quote-banner {
+        padding: 25px 15px;
+        margin: 25px auto;
+    }
+
+    .quote-banner blockquote {
+        padding: 0 15px;
+    }
+
+    .quote-banner blockquote p {
+        font-size: 1.1em;
+    }
+
+    .quote-banner blockquote::before,
+    .quote-banner blockquote::after {
+        font-size: 2.5em;
+    }
+}
+
+
+/* ----------------------------------------- */
+/* --- ✨ ZONA RESPONSIVE ✨ --- */
+/* ----------------------------------------- */
+
+/* Estos estilos se aplicarán en pantallas de 992px de ancho o menos (para tablets grandes y móviles) */
+@media (max-width: 992px) {
+    .content-wrapper {
+        flex-direction: column;
+        /* Apilamos las columnas verticalmente */
+        padding: 20px;
+        gap: 25px;
+    }
+
+    .carousel-section,
+    .text-section {
+        flex: none;
+        /* Desactivamos el flex-grow */
+        width: 100%;
+        /* Ocupan todo el ancho */
+        padding-left: 0;
+        /* Eliminamos el padding izquierdo en la sección de texto */
+        text-align: center;
+        /* Centramos el texto para una mejor lectura */
+        align-items: center;
+        /* Centra los elementos internos */
+    }
+
+    .text-section h2 {
+        font-size: 1.8em;
+    }
+
+    .text-section p {
+        font-size: 1em;
+    }
+}
+
+/* Ajustes adicionales para pantallas muy pequeñas (móviles) */
+@media (max-width: 576px) {
+    .content-wrapper {
+        padding: 15px;
+        gap: 20px;
+    }
+
+    .carousel-btn {
+        font-size: 18px;
+        padding: 8px 12px;
+        /* left: 5px; */
+        /* Botones más pegados al borde */
+        /* right: 5px; */
+    }
+
+    .text-section h2 {
+        font-size: 1.5em;
+    }
+
+    .text-section p {
+        font-size: 0.9em;
+    }
+
+    .action-button {
+        padding: 10px 20px;
+        font-size: 1em;
+    }
+}
